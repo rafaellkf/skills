@@ -1,0 +1,4 @@
+interface:
+  display_name: "Documentar"
+  short_description: "Crie e revise PRDs, especificações e tarefas"
+  default_prompt: "Use $documentar para planejar a funcionalidade descrita até a revisão das tarefas."
