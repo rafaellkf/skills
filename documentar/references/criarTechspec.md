@@ -11,7 +11,7 @@ Quando uma alteração material confirmada no PRD exigir atualizar a TechSpec ex
 1. Siga as [regras comuns](../SKILL.md#regras-comuns) e leia integralmente o PRD. Quando houver autoria nova ou alteração material no PRD, receba-o **em validação**. Confirme requisitos, critérios de aceite, restrições e dependências. Uma decisão de produto em aberto volta ao PRD antes de avançar a solução afetada.
 2. Inspecione código, testes, dependências e configuração. Diferencie o que existe do que será criado. Confirme os nomes e caminhos citados. Consulte a documentação oficial ao adotar, alterar ou esclarecer o uso de APIs, componentes, dependências ou configurações. Cite as fontes que sustentam decisões relevantes e use somente inspeções não destrutivas.
 3. Prefira a solução mais simples que siga a arquitetura e aproveite os componentes existentes. Descreva responsabilidades, contratos, fluxos, falhas, recuperação e evidências conforme o risco. Registre DT apenas para escolhas relevantes, arriscadas ou difíceis de reverter. Dê às dependências necessárias um responsável e uma forma de verificação.
-4. Siga o [roteiro de esclarecimento](esclarecerProblema.md) para as decisões técnicas.
+4. Siga o [roteiro de esclarecimento](esclarecerProblema.md). Registre as confirmações explícitas do usuário junto às decisões técnicas correspondentes, sem estendê-las a mudanças de escopo ou impacto.
 5. Cubra todos os RF, RN, RNF e CA na rastreabilidade. Agrupe os que compartilham solução e evidência, sem copiar os critérios do PRD. Na estratégia de testes, descreva o ambiente e os cenários técnicos dos caminhos críticos e riscos afetados. Para integrações, use fakes, doubles ou ambiente isolado. Preserve credenciais, dados pessoais e recursos de produção.
 
 ## Modelo e saída
@@ -50,6 +50,7 @@ Base: [PRD — <Nome da funcionalidade>](prd.md)
 
 - **Contexto:** <forças e restrições relevantes>.
 - **Decisão:** <solução escolhida>.
+- **Confirmação do usuário:** <indique o escopo autorizado ou omita a linha se não houver confirmação explícita>.
 - **Justificativa:** <por que é adequada ao projeto e aos requisitos>.
 - **Consequências:** <benefícios, custos e condição de revisão>.
 - **Alternativas consideradas:** <opcional; alternativas reais e motivo da rejeição>.

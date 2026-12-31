@@ -8,7 +8,7 @@ Use a [manutenção simples](criarTarefas.md#entrada-e-modo) para restaurar comp
 
 ## Coordenação
 
-Aplique as [regras comuns](../SKILL.md#regras-comuns). Em um pedido genérico de documentação de funcionalidade, execute as etapas 1 a 4 sem exigir aprovação intermediária quando as decisões estiverem resolvidas. Em manutenção simples, use diretamente o guia de tarefas. Para uma etapa isolada, respeite os limites do [pedido](../SKILL.md#escolher-a-etapa).
+Aplique as [regras comuns](../SKILL.md#regras-comuns). Em um pedido genérico de documentação de funcionalidade, execute as etapas 1 a 4 sem exigir aprovação intermediária quando as decisões estiverem resolvidas. Em entrevistas e debates, aguarde a [confirmação da síntese](esclarecerProblema.md#encerrar-ou-retomar) para considerar as decisões resolvidas. Em manutenção simples, use diretamente o guia de tarefas. Para uma etapa isolada, respeite os limites do [pedido](../SKILL.md#escolher-a-etapa).
 
 Se uma revisão encontrar um impedimento no fluxo coordenado, preserve o parecer e encaminhe o problema à autoria ou à geração de tarefas. Quando as fontes determinarem a solução, corrija automaticamente na etapa responsável e repita as revisões afetadas com revisores independentes. Por exemplo, complete uma omissão da TechSpec com base em um requisito já definido no PRD. Para uma dependência incorreta entre tarefas, ajuste as pendências e revise apenas o conjunto se as fontes continuarem válidas.
 

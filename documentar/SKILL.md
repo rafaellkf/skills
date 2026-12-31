@@ -1,6 +1,6 @@
 ---
 name: documentar
-description: Documenta funcionalidades de software com PRD, TechSpec e tarefas verificáveis. Use para especificar uma funcionalidade, esclarecer requisitos, revisar ou migrar esses documentos, gerar, reconstruir ou revisar tarefas e, sob pedido explícito, executar um índice de tarefas. Para comentários de código, README genérico ou documentação de API avulsa, use o fluxo próprio do projeto.
+description: Use para esclarecer requisitos em entrevistas ou debates, criar, revisar ou migrar PRDs e TechSpecs e gerar, reconstruir ou revisar tarefas de software. Sob pedido explícito, executa tarefas de um índice ou revisa sua implementação. Para comentários de código, README genérico ou documentação de API avulsa, use o fluxo próprio do projeto.
 ---
 
 # Documentar
@@ -14,18 +14,20 @@ Identifique a funcionalidade, as fontes e a entrega pedida. Se houver várias pa
 | Pedido | Guia e limite |
 | --- | --- |
 | Nova funcionalidade ou mudança de comportamento sem etapa indicada | [Fluxo completo](references/criarDoc.md). Conduza a autoria, as revisões e as tarefas. Pare antes de implementar. |
-| Esclarecer o problema | [Entrevista](references/esclarecerProblema.md). Resolva as dúvidas com as fontes e o usuário. |
+| Esclarecer requisitos, pedir uma entrevista ou debater uma funcionalidade | [Roteiro de esclarecimento](references/esclarecerProblema.md). Em pedido avulso, encerre com a síntese na conversa, sem gerar arquivos. |
 | Criar ou atualizar um PRD | [PRD](references/criarPrd.md). Entregue os requisitos e critérios de aceite. |
 | Especificar a solução | [TechSpec](references/criarTechspec.md). Use o PRD e inspecione o projeto. |
 | Revisar documentos ou atuar como revisor documental | [Revisão documental](references/revisarDoc.md). Respeite o papel solicitado. |
 | Gerar, reconstruir ou ajustar tarefas | [Tarefas](references/criarTarefas.md). Inclua as revisões exigidas pelo fluxo. |
-| Revisar as tarefas | [Revisão de tarefas](references/revisarTarefas.md). Preserve o progresso. |
+| Pedido avulso de refatoração, investigação ou restauração do comportamento previsto | [Manutenção simples](references/criarTarefas.md#entrada-e-modo). Use quando os requisitos permanecerem os mesmos. |
+| Revisar o planejamento das tarefas | [Revisão de tarefas](references/revisarTarefas.md). Preserve o progresso. |
 | Implementar tarefas por solicitação explícita | [Execução](references/implementarTarefas.md). Trabalhe sobre um índice identificado. |
+| Revisar a implementação ou verificar tarefas implementadas | [Revisão de código](references/implementarTarefas.md#revisão-avulsa-da-implementação). Apresente os achados na conversa, sem alterar arquivos. Só edite se o usuário pedir também que aplique melhorias ou correções. |
 | Migrar documentos existentes | Siga [Migração sob demanda](#migração-sob-demanda) e consulte o modelo de cada documento solicitado. |
 
-Um pedido avulso termina na entrega solicitada, respeitando seus pré-requisitos. Encaminhar à próxima etapa significa indicá-la ao usuário quando estiver fora do pedido. Uma revisão isolada pode gravar o parecer e atualizar os metadados previstos, sem reescrever o conteúdo avaliado. Um revisor individual se limita ao seu papel.
+Um pedido avulso termina na entrega solicitada, respeitando seus pré-requisitos. Encaminhar à próxima etapa significa indicá-la ao usuário quando estiver fora do pedido. Na revisão avulsa de documentos ou do planejamento das tarefas, grave apenas o parecer e os metadados previstos. Um revisor individual se limita ao seu papel.
 
-Para restaurar comportamento especificado, refatorar internamente ou investigar sem alterar requisitos, siga a [manutenção simples](references/criarTarefas.md#entrada-e-modo). Se a mudança afetar o comportamento previsto, aplique a [classificação do fluxo](references/criarDoc.md#escolher-o-fluxo). A aprovação de documentos e tarefas não autoriza alterar código, criar commits ou publicar.
+Durante a implementação, refatorações seguras dentro do escopo fazem parte da entrega. Se a mudança afetar o comportamento previsto, aplique a [classificação do fluxo](references/criarDoc.md#escolher-o-fluxo). A aprovação de documentos e tarefas não autoriza alterar código, criar commits ou publicar.
 
 ## Regras comuns
 
@@ -34,7 +36,7 @@ Para restaurar comportamento especificado, refatorar internamente ou investigar 
 - Dos arquivos gerados, somente PRD e TechSpec se destinam ao controle de versão. Antes de gravar trabalho local em um repositório Git, confirme que os destinos estão ignorados (`git check-ignore -v -- <caminho>`) e que `git ls-files -- <pasta-local>` não lista arquivos. Verifique também se os destinos permanecem dentro do projeto.
 - Se faltar proteção, suspenda a gravação afetada e indique a regra apropriada no `.gitignore`, por exemplo `/docs/**/.local/` para a estrutura padrão. Se já houver arquivos rastreados, informe quais e aguarde a reconciliação. Não altere o índice Git automaticamente. Sem Git, mantenha a mesma estrutura local.
 - Consulte o [ciclo de status](references/criarDoc.md#ciclo-de-status) quando mudar documentos e as [condições de revisão](references/criarDoc.md#quando-revisar) antes de gerar ou executar tarefas. Uma etapa incompleta impede o avanço dependente.
-- Preserve o trabalho alheio. Em falha ou interrupção informe o estado confirmado e o que falta recuperar. Use o [encerramento comum](references/criarDoc.md#encerramento) ao entregar o resultado.
+- Preserve o trabalho alheio. Se a origem de uma alteração for incerta, esclareça a dúvida antes de editar o trecho afetado. Em falha ou interrupção informe o estado confirmado e o que falta recuperar. Use o [encerramento comum](references/criarDoc.md#encerramento) ao entregar o resultado.
 
 ## Migração sob demanda
 
