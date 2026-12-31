@@ -24,7 +24,7 @@ Essa autonomia não autoriza mudanças de esquema, índices, escrita ou exclusã
 
 Delimite as entregas pelo código, pelas referências e pelo índice, se disponível, mesmo com todas as tarefas concluídas. Confira o estado inicial e preserve documentos, pareceres e progresso. Não execute pendências.
 
-[Revise o código e os testes](#revisar-código-e-testes) no modo escolhido. Se houver várias entregas, compare-as como na [revisão integrada](#auditar-e-registrar) e respeite o mesmo modo. [Encerre](#encerrar) após a revisão.
+Em análise, faça uma avaliação em leitura com os [critérios da revisão geral](revisarImplementacao.md#papel-do-revisor) e retorne os achados, sem iniciar o ciclo de correções. Com edição, coordene o [ciclo de revisão geral](revisarImplementacao.md) no escopo solicitado, mesmo sem índice. [Encerre](#encerrar) na conversa.
 
 ## Preparar a implementação
 
@@ -67,7 +67,7 @@ O agente principal audita cada entrega e registra o progresso antes de liberar n
 
 1. Compare os arquivos com o estado inicial. Confira atribuição, escopo, compatibilidade entre entregas e contratos afetados. Use o resumo do subagente para localizar evidências nos arquivos e resultados. Investigue lacunas e divergências.
 2. [Revise o código e os testes](#revisar-código-e-testes) da tarefa no modo com edição e valide a entrega antes de registrá-la.
-3. **Revisão integrada, somente na última pendência.** Antes de marcá-la, compare as entregas, inclusive as de execuções anteriores, em busca de regras duplicadas, nomes inconsistentes, consultas repetidas e testes equivalentes. Aplique os mesmos critérios de correção e reaproveite as verificações válidas.
+3. **Última pendência.** Aguarde as demais entregas e conclua o [ciclo de revisão geral](revisarImplementacao.md) antes de marcar a última tarefa, inclusive em manutenção simples ou retomada. Mantenha-a pendente se o ciclo ficar incompleto. Registre em `## Execução` as rodadas, decisões, correções e validações, sem criar pareceres em disco.
 4. Comprove todos os passos, critérios e validações antes de marcá-los no arquivo individual. Mantenha uma única seção final `## Execução` com data AAAA-MM-DD, resumo, comandos, resultados e riscos residuais ou `Nenhum`. Inclua eventuais confirmações do usuário e atualize as evidências afetadas sem apagar o histórico. Só então marque a entrada no índice, preservando nome, link e ordem.
 
 Se uma melhoria afetar uma entrega concluída, repita as validações pertinentes. Preserve o registro original e indique na seção `## Execução` da tarefa atual quais entregas foram revalidadas, com os comandos e resultados. Se uma regressão persistir, identifique a entrega e a falha, mantenha a tarefa atual pendente e não declare o conjunto concluído. Mudanças de requisitos que afetem entregas concluídas seguem o [fluxo de tarefas corretivas](revisarTarefas.md#avaliar-o-histórico).
@@ -86,4 +86,4 @@ Em caso de falha, bloqueio ou interrupção, preserve as mudanças e o progresso
 
 ## Encerrar
 
-Limite o [encerramento comum](criarDoc.md#encerramento) ao escopo pedido. Informe entregas revisadas, melhorias aplicadas, arquivos alterados, validações, riscos e decisões pendentes. Na implementação, confirme todos os itens `[x]` e a revisão integrada antes de declarar a conclusão.
+Limite o [encerramento comum](criarDoc.md#encerramento) ao escopo pedido. Informe entregas revisadas, melhorias aplicadas, arquivos alterados, validações, riscos e decisões pendentes. Com edição, informe o resultado das rodadas de revisão geral. Na implementação, confirme todos os itens `[x]` e a conclusão do ciclo antes de declarar a entrega concluída.

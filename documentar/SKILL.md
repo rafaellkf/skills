@@ -21,7 +21,8 @@ Identifique a funcionalidade, as fontes e a entrega pedida. Se houver várias pa
 | Gerar, reconstruir ou ajustar tarefas | [Tarefas](references/criarTarefas.md). Inclua as revisões exigidas pelo fluxo. |
 | Pedido avulso de refatoração, investigação ou restauração do comportamento previsto | [Manutenção simples](references/criarTarefas.md#entrada-e-modo). Use quando os requisitos permanecerem os mesmos. |
 | Revisar o planejamento das tarefas | [Revisão de tarefas](references/revisarTarefas.md). Preserve o progresso. |
-| Implementar tarefas por solicitação explícita | [Execução](references/implementarTarefas.md). Trabalhe sobre um índice identificado. |
+| Implementar tarefas por solicitação explícita | [Execução](references/implementarTarefas.md). Trabalhe sobre um índice identificado e conclua a revisão geral antes de fechar a última tarefa. |
+| Atuar apenas como revisor independente da implementação | [Uma rodada em leitura](references/revisarImplementacao.md#papel-do-revisor). Devolva o parecer na conversa, sem coordenar o ciclo. |
 | Revisar a implementação ou verificar tarefas implementadas | [Revisão de código](references/implementarTarefas.md#revisão-avulsa-da-implementação). Apresente os achados na conversa, sem alterar arquivos. Só edite se o usuário pedir também que aplique melhorias ou correções. |
 | Migrar documentos existentes | Siga [Migração sob demanda](#migração-sob-demanda) e consulte o modelo de cada documento solicitado. |
 
