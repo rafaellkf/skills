@@ -38,7 +38,7 @@ Cada achado identifica localização, evidência e consequência para definir ou
 - **Contradição:** cite as afirmações incompatíveis, distinguindo fatos atuais de mudanças propostas.
 - **Decisão ausente:** escolha necessária para entrega, comportamento, contrato, dependência ou teste. Marcações entre colchetes que comecem por `PENDENTE` no PRD ou na TechSpec são achados; em complemento, quando impedirem essa definição.
 - **Complexidade desnecessária.** Aponte abstrações, estados ou tratamentos de falha sem requisito, restrição do projeto ou cenário plausível que os justifique. Se um recurso existente ou uma solução mais simples preservar os requisitos e as garantias do fluxo, indique o que pode ser retirado.
-- **Relevância dos testes.** Confira se cada teste proposto verifica um comportamento esperado ou uma regressão plausível e tem um resultado observável. Para cenários de falha, identifique como a condição pode ocorrer nos fluxos, nas entradas ou nas dependências do sistema. Uma falha rara pode justificar um teste quando há um gatilho plausível e impacto relevante.
+- **Relevância dos testes.** Confira se cada teste proposto verifica um comportamento esperado ou uma regressão plausível e tem um resultado observável. Verifique se a falha [pode chegar ao componente testado](../SKILL.md#simplicidade-e-cenários-reais) e se a simulação respeita o contrato da dependência.
 - **Risco de dados ou segurança:** perda, corrupção, cache indevido, exposição, falha de autorização ou efeito parcial plausível e sem tratamento.
 - **Dependência sem responsável:** condição necessária à implementação ou ativação sem responsável por garanti-la.
 

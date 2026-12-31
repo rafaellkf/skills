@@ -40,6 +40,23 @@ Durante a implementação, refatorações seguras dentro do escopo fazem parte d
 
 ## Migração sob demanda
 
+### Simplicidade e cenários reais
+
+Prefira ajustar o fluxo existente quando isso atender aos requisitos e preservar arquitetura, contratos, segurança, desempenho e legibilidade. Justifique novas abstrações, dependências, configurações ou etapas por uma necessidade atual.
+
+Limite novos testes a comportamentos esperados e regressões plausíveis. Antes de testar ou tratar uma falha, confira se ela chega ao trecho avaliado pelas entradas, validações, estados e contratos reais. Preserve casos raros com gatilho plausível e impacto relevante.
+
+Só acrescente tratamento em produção para um cenário alcançável ou uma garantia exigida. Se a falha existir apenas porque um mock ou fake viola o contrato, corrija a simulação dentro do escopo autorizado.
+
+### Eficácia dos testes
+
+Ao planejar, escrever ou revisar testes, pergunte qual implementação incorreta plausível ainda passaria na suíte. Para os riscos relevantes, identifique a entrada que expõe o erro e a verificação que falharia. Raciocinar sobre a mudança basta. Dispense mutações reais e ferramentas adicionais por padrão.
+
+- **Entradas e decisões.** Verifique se a suíte detecta uma entrada ignorada ou fixa, inclusive em auxiliares. Quando parâmetros interagirem, varie um mantendo os demais em condições que revelem seu efeito. Por exemplo, um multiplicador zero pode ocultar o valor do outro fator. Cubra desvios nos dois sentidos dos limites relevantes.
+- **Transições.** Se uma ação depender da mudança de estado, compare casos que chegam ao mesmo resultado, inclusive em limites como zero, mas exigem efeitos diferentes pelo estado anterior ou pela regra aplicada.
+- **Efeitos observáveis.** Mesmo com o retorno correto, confira se uma ação poderia faltar, repetir-se ou atingir o destino errado sem o teste falhar. Avalie sucesso e falha separadamente quando a garantia se aplicar a ambos. Verifique chamadas e consumo de recursos apenas por contrato ou risco concreto. Evite fixar detalhes internos intercambiáveis.
+- **Menor ajuste suficiente.** Confira a cobertura existente. Prefira ajustar dados ou asserções, depois acrescentar uma variação a um teste parametrizado. Crie outro teste quando necessário para cobrir uma lacuna relevante com clareza. Preserve a cobertura anterior e evite combinações exaustivas.
+
 1. Atualizar a skill ou editar conteúdo não migra a estrutura existente. Aplique o modelo completo na criação ou quando o usuário pedir migração. Delimite os documentos solicitados e compare a estrutura real com os modelos de [PRD](references/criarPrd.md#modelo-e-saída) e [TechSpec](references/criarTechspec.md#modelo-e-saída).
 2. Mapeie as seções por significado. Preserve requisitos, decisões, IDs, vínculos, informações específicas do projeto e referências históricas. Não invente dados para preencher seções. Se a migração depender de uma decisão de produto ou técnica, esclareça antes de alterar o conteúdo afetado.
 3. Em uma mudança editorial mantenha o status e restrinja as alterações aos documentos solicitados. Se for necessária mudança de comportamento, obtenha a decisão do usuário e retome a autoria e a revisão das fontes afetadas. Não transforme uma migração de formato em aprovação de requisitos.

@@ -45,7 +45,7 @@ Execute em série se houver sobreposição de escrita, decisões interdependente
 
 ### Implementação
 
-**Antes de editar**, leia integralmente a tarefa, suas dependências e referências. Separe alterações preexistentes. Siga a arquitetura, a geração de código e as verificações do projeto. Valide integrações com doubles, fakes ou ambiente isolado.
+**Antes de editar**, leia integralmente a tarefa, suas dependências e referências. Separe alterações preexistentes. Aplique os critérios de [simplicidade e cenários reais](../SKILL.md#simplicidade-e-cenários-reais) antes de escrever código ou testes. Siga a arquitetura, a geração de código e as verificações do projeto. Valide integrações com doubles, fakes ou ambiente isolado.
 
 **Ao delegar**, use um contexto novo por tarefa, sem histórico da conversa. Defina escopo, resultado esperado e arquivos editáveis com seu estado inicial. Informe decisões, instruções do projeto, skills aplicáveis e caminhos do índice, da tarefa, das dependências e das fontes.
 
@@ -67,7 +67,8 @@ Em caso de falha, bloqueio ou interrupção, preserve as mudanças e o progresso
 ## Revisar código e testes
 
 - **Código.** Percorra o fluxo real. Identifique desvios desnecessários, duplicações, abstrações sem uso concreto, nomes ambíguos e responsabilidades que dificultam a leitura. O tamanho do método, por si só, não justifica dividi-lo.
-- **Testes.** Identifique como o cenário pode ocorrer na aplicação e qual regressão o teste detecta. Evite criar testes redundantes ou de situações inalcançáveis. Só remova um teste da entrega se os caminhos de entrada, os contratos e a cobertura restante comprovarem a redundância ou a impossibilidade do cenário. Preserve casos raros plausíveis, cobertura exigida e testes anteriores à entrega.
+- **Testes.** Confira [o gatilho da falha e o contrato simulado](../SKILL.md#simplicidade-e-cenários-reais). Antes de acrescentar uma proteção, verifique se o fluxo já trata a falha ou deve apenas propagá-la. Só remova um teste da entrega se os caminhos de entrada, os contratos e a cobertura restante comprovarem a redundância ou a impossibilidade do cenário. Preserve casos raros plausíveis, cobertura exigida e testes anteriores à entrega.
+- **Eficácia.** [Confronte os dados e as verificações com regressões plausíveis](../SKILL.md#eficácia-dos-testes). Se uma passar despercebida, explique por que a suíte a aceitaria e qual resultado distinguiria a falha. Com edição autorizada no escopo, aplique o menor ajuste suficiente e execute os testes afetados.
 
 **Somente análise.** Execute apenas verificações que não gravem arquivos. Se o comando puder escrever ou houver dúvida, pule a verificação e informe a limitação. Apresente na conversa os achados com localização, evidência, impacto e recomendação. Não altere arquivos.
 
