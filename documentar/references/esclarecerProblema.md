@@ -1,23 +1,29 @@
-# Entrevista de esclarecimento
+# Esclarecer o problema
 
-Use este roteiro para decisões relevantes ainda abertas no PRD, na TechSpec, nas tarefas ou na implementação. Reaproveite instruções explícitas e decisões já confirmadas. Com fontes suficientes, prossiga diretamente. Nas revisões independentes, decisões ausentes viram achados.
+Investigue no projeto e nas fontes tudo o que puder confirmar sem perguntar ao usuário. Distinga fatos de hipóteses e o comportamento atual do desejado. Reaproveite decisões confirmadas. Em revisões independentes, registre lacunas como achados.
 
-## Investigar e confirmar
+- **Entrevista ou debate.** Inicie a pedido ou quando a funcionalidade estiver pouco definida ou tiver muitas decisões abertas. Compare alternativas e consequências. Em debates, aponte contradições e questione até premissas aparentemente resolvidas.
+- **Esclarecimento pontual.** Nos demais casos, pergunte só o que impede o avanço. Se as fontes bastarem, prossiga diretamente.
 
-1. Leia a solicitação e as fontes. Separe fatos, comportamento atual, resultado desejado, decisões e hipóteses. Investigue no projeto tudo o que puder ser confirmado sem perguntar ao usuário.
-2. Organize as decisões pelas dependências. Em cada rodada, apresente as perguntas independentes já pertinentes, com recomendação justificada quando útil. Aguarde as respostas antes de abrir questões dependentes.
-3. Aprofunde respostas vagas com cenários, limites e consequências observáveis. Faça todas as perguntas necessárias, sem limite de quantidade, rodadas ou duração. Reabra somente decisões afetadas por novas informações. Premissas relevantes e exclusões de escopo propostas pelo agente exigem aceitação explícita; registre seu impacto.
-4. Quando todas as dúvidas relevantes estiverem resolvidas, apresente uma síntese concisa do problema, objetivo, escopo, decisões e critérios de aceite e prossiga com a etapa, sem exigir nova aprovação da síntese. Se o usuário corrigir o entendimento, retome os pontos afetados.
+## Rodadas
 
-Cubra conforme o impacto real da mudança:
+1. Mapeie as dependências entre decisões. Agrupe todas as perguntas que independem de respostas pendentes.
+2. Numere as perguntas. Quando houver base suficiente, recomende e justifique uma resposta que o usuário possa aceitar com “sim”. Se faltar um dado que só o usuário conhece, pergunte diretamente, sem sugerir um valor.
+3. Aguarde as respostas, reavalie as dependências e esclareça ambiguidades com cenários concretos. Reabra só decisões afetadas. Repita até resolver as questões relevantes.
 
-- Problema, causas conhecidas, atores, valor esperado e evidência de sucesso.
-- Regras, fluxo principal, alternativas, carregamento, vazio, erro, cancelamento, repetição e recuperação.
-- Dados, ciclo de vida, permissões, segurança, integrações e responsáveis pelas dependências.
-- Limites, compatibilidade, acessibilidade, desempenho, riscos e critérios de aceite.
+### Pontos a explorar conforme o impacto
 
-## Registrar e retomar
+- Atores, causas, valor esperado e evidências de sucesso.
+- Regras, fluxos, carregamento, estado vazio, erro, cancelamento, repetição e recuperação.
+- Ciclo de vida dos dados, permissões, segurança, integrações e responsáveis pelas dependências.
+- Limites, compatibilidade, acessibilidade, desempenho, riscos e critérios de aceite observáveis.
 
-Registre as conclusões nas fontes que a etapa pode editar, seguindo as [regras comuns](../SKILL.md#regras-comuns), a classificação da mudança e o ciclo de status.
+## Encerrar ou retomar
 
-Se o usuário pedir para encerrar antes, apresente o entendimento parcial, as pendências, seus impactos e o que falta para retomar. Registre no documento em elaboração se a etapa puder editá-lo; nos demais casos, na conversa. Retome somente as decisões abertas e mantenha bloqueadas as decisões e entregas que dependam de informação ainda necessária.
+Obtenha aceitação explícita para premissas relevantes e exclusões de escopo que propuser. Registre seus impactos.
+
+Resuma problema, objetivo, escopo, decisões e critérios de aceite. Em entrevistas e debates, considere as decisões encerradas após a confirmação da síntese. Nos demais casos, prossiga diretamente.
+
+Se houver interrupção, informe conclusões parciais, pendências, impactos e condições de retomada. Retome apenas pendências e bloqueie o que depender delas.
+
+Registre o resultado conforme as [regras comuns](../SKILL.md#regras-comuns) no documento autorizado pela etapa ou, na ausência dele, na conversa.

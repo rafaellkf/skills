@@ -1,40 +1,78 @@
-# Implementar tarefas
+# Implementar tarefas ou revisar a implementação
 
-Use este guia somente mediante solicitação explícita de implementação. Execute os itens pendentes de um único `tarefas.md`, preservando ordem, fontes normativas e trabalho alheio. Autoria, geração de tarefas e commits dependem de solicitações próprias; revisões necessárias seguem as regras abaixo.
+Respeite as [regras comuns](../SKILL.md#regras-comuns) e as fontes normativas. Para revisar código já entregue, siga a [revisão avulsa](#revisão-avulsa-da-implementação). Executar pendências, criar documentos, gerar tarefas e fazer commits exigem pedidos próprios.
 
-## Preparar
+## Limites de autonomia
 
-1. Receba o índice `.local/tarefas/tarefas.md` na pasta da funcionalidade ou da manutenção. Se faltar o índice, informe o caminho esperado e proponha `$documentar gere as tarefas pendentes de <funcionalidade>`. Não crie uma lista implícita para executar. Siga as [regras comuns](../SKILL.md#regras-comuns). Valide a [integridade do conjunto](criarTarefas.md#integridade-do-conjunto) e os comandos de **Validação**. Sem entradas ou com todos os itens concluídos, informe que não há pendências e encerre.
-2. Identifique a origem pelas referências e pela [classificação do fluxo](criarDoc.md#escolher-o-fluxo). Esclareça uma origem ambígua. Registre o estado inicial dos arquivos afetados para comparar as mudanças desta execução. Com Git, use `git status --short`, o diff e a inspeção dos arquivos afetados fora do rastreamento. Sem Git, inspecione e registre o conteúdo inicial desses arquivos.
-3. Consulte fontes, código e testes. No fluxo completo, siga a [conferência antes de implementar](revisarTarefas.md#conferência-antes-de-implementar). Na manutenção simples, confirme o comportamento a preservar ou a hipótese e a verificação esperada. Use o [roteiro de esclarecimento](esclarecerProblema.md) para decisões abertas. Mudanças materiais voltam à autoria e ao fluxo completo antes da entrega afetada.
-4. No fluxo completo, após as revisões atuais, passe PRD e TechSpec de **aprovado** para **em implementação** antes de executar a primeira tarefa ou auditar uma entrega retomada. Altere somente status e data, confira a gravação e preserve esse status nas retomadas.
+Consulte as confirmações explícitas do usuário na conversa, nas decisões da TechSpec e no histórico de execução. Se o escopo e o impacto forem os mesmos, mantenha a decisão sem perguntar de novo. O status `aprovado` da TechSpec indica apenas revisão documental.
+
+[Peça confirmação](esclarecerProblema.md#rodadas) antes de alterar comportamento, regras de negócio, contratos, tabelas, colunas, consultas ou transações sem autorização prévia. Faça o mesmo se houver risco concreto de piora de desempenho. Explique o impacto e aguarde a resposta para a parte afetada.
+
+## Revisão avulsa da implementação
+
+**Por padrão, faça somente análise.** Pedidos como “revise”, “verifique” ou “sugira melhorias” não autorizam edições. Use o modo com edição apenas quando o usuário pedir que aplique mudanças, como em “revise e corrija”. Uma decisão técnica confirmada anteriormente não muda o modo da revisão.
+
+Delimite as entregas pelo código, pelas referências e pelo índice, se disponível, mesmo com todas as tarefas concluídas. Confira o estado inicial e preserve documentos, pareceres e progresso. Não execute pendências.
+
+[Revise o código e os testes](#revisar-código-e-testes) no modo escolhido. Se houver várias entregas, compare-as como na [revisão integrada](#auditar-e-registrar) e respeite o mesmo modo. [Encerre](#encerrar) após a revisão.
+
+## Preparar a implementação
+
+1. Use um único índice `.local/tarefas/tarefas.md` na pasta da funcionalidade ou manutenção. Se faltar, informe o caminho, sugira `$documentar gere as tarefas pendentes de <funcionalidade>` e pare. Valide a [integridade do conjunto](criarTarefas.md#integridade-do-conjunto) e os comandos de **Validação**. Sem pendências, avise e encerre.
+2. Registre o estado inicial dos arquivos afetados com `git status --short`, o diff e a inspeção dos não rastreados. Sem Git, registre o conteúdo inicial.
+3. [Identifique o fluxo](criarDoc.md#escolher-o-fluxo) pelas referências. Consulte fontes, código e testes. [Esclareça ambiguidades e decisões abertas](esclarecerProblema.md) conforme os [limites de autonomia](#limites-de-autonomia).
+
+**Manutenção simples.** Confirme o comportamento a preservar ou a hipótese e a verificação esperada. Mudanças materiais voltam à autoria e ao fluxo completo antes da entrega afetada.
+
+**Fluxo completo.** Antes de implementar ou auditar uma entrega retomada, conclua a [conferência prévia](revisarTarefas.md#conferência-antes-de-implementar) e passe PRD e TechSpec de **aprovado** para **em implementação**. Altere só status e data, confira a gravação e mantenha o status nas retomadas.
 
 ## Executar e retomar
 
-Execute pelo próprio agente, uma tarefa por vez. Escolha a primeira pendente na ordem do índice cujas dependências estejam concluídas. Se nenhuma estiver pronta, informe o impedimento.
+O agente principal coordena a execução e acompanha o progresso pelo índice. Escolhe a primeira pendência com todas as dependências concluídas ou informa o impedimento. Confira escopo, dependências, critérios e conflitos nos arquivos individuais conforme necessário.
 
-Leia integralmente a tarefa, suas dependências e referências. Identifique os arquivos afetados e separe as alterações preexistentes antes de editar. Siga a arquitetura, a geração de código e as verificações do projeto. Valide integrações com doubles, fakes ou ambiente isolado.
+Na retomada, compare alterações e evidências com a tarefa. Faça o que falta ou audite a entrega pronta. Reaproveite registros individuais com evidências válidas mesmo com o índice desatualizado.
 
-Na retomada, compare as alterações e as evidências com a tarefa. Com atribuição clara, faça o que falta ou audite a entrega já pronta. Se a atribuição for incerta, preserve as alterações e esclareça o impedimento antes de continuar o trabalho afetado.
+Se houver mudança material nas fontes ou na definição das tarefas durante a execução, suspenda o trabalho afetado, inclusive o delegado. Aplique as [condições de nova revisão](criarDoc.md#quando-revisar) antes de retomá-lo.
 
-Reaproveite as revisões durante o progresso previsto. Se surgir mudança material nas fontes ou na definição das tarefas, siga as condições de nova revisão do guia comum.
+### Delegação e paralelismo
 
-## Delegação opcional
+O agente principal implementa por padrão, mesmo em listas extensas. Respeite as permissões do ambiente, as instruções do projeto e os limites definidos pelo usuário. Sem suporte ou autorização para delegar, ou se o usuário pedir execução pelo próprio agente, implemente em série sem subagentes. Se pedir apenas execução sequencial, não execute tarefas simultâneas.
 
-Use subagentes de implementação somente quando o usuário solicitar. Sem suporte à delegação, mantenha a execução sequencial. A independência das revisões segue seus próprios guias.
+- **Delegue** tarefas ou partes delimitadas se o benefício compensar o custo de transmitir contexto, coordenar e conferir a entrega. Mesmo em série, você pode delegar a análise de logs e aplicar a correção.
+- **Execute em paralelo** só se o ganho de tempo compensar a coordenação. Parta da tarefa escolhida, respeitando a ordem do índice e os recursos disponíveis. Inclua no lote apenas tarefas prontas e independentes de todas as já selecionadas. O agente principal pode executar uma e delegar as demais.
 
-- Delegue tarefas prontas e independentes, com um contexto separado por tarefa. Defina os arquivos de cada subagente, sem sobreposição de escrita nem conflito de contratos, decisões ou recursos mutáveis. Com dependências compartilhadas ou isolamento insuficiente, execute em série.
-- Forneça índice, tarefa, dependências, fontes, estado inicial dos arquivos, limites, instruções do projeto e skills aplicáveis. O subagente escreve apenas nos arquivos atribuídos; o executor mantém o progresso.
-- Peça o retorno pelo [encerramento comum](criarDoc.md#encerramento), incluindo comandos e resultados, critérios comprovados e riscos residuais. Audite as entregas antes de abrir o próximo lote.
+Execute em série se houver sobreposição de escrita, decisões interdependentes, disputa por recursos mutáveis ou isolamento insuficiente. Tarefas podem consultar a mesma dependência concluída, validada e estável. Valide alterações de contrato antes de iniciar a tarefa que depende dele.
+
+### Implementação
+
+**Antes de editar**, leia integralmente a tarefa, suas dependências e referências. Separe alterações preexistentes. Siga a arquitetura, a geração de código e as verificações do projeto. Valide integrações com doubles, fakes ou ambiente isolado.
+
+**Ao delegar**, use um contexto novo por tarefa, sem histórico da conversa. Defina escopo, resultado esperado e arquivos editáveis com seu estado inicial. Informe decisões, instruções do projeto, skills aplicáveis e caminhos do índice, da tarefa, das dependências e das fontes.
+
+**Como subagente**, execute e teste apenas o trabalho atribuído. Não delegue nem edite o índice ou os arquivos de tarefas. Avise o agente principal se precisar ampliar o escopo ou resolver decisões pendentes. No [encerramento comum](criarDoc.md#encerramento), relate achados ou mudanças, arquivos, critérios comprovados, comandos, resultados e riscos residuais. Limite os logs aos trechos que explicam falhas.
 
 ## Auditar e registrar
 
-1. Ao concluir cada tarefa ou lote, compare os arquivos alterados com o estado inicial. Confira a atribuição das mudanças e sua relação com o escopo.
-2. Comprove passos, critérios e validações com evidência objetiva. Revise as responsabilidades e os contratos afetados. Execute as verificações pertinentes do projeto e, se houver Git, use `git diff --check`. Repita as verificações insuficientes.
-3. Para cada tarefa comprovada, marque passos, critérios e validações no arquivo individual. Grave ou atualize uma única seção final `## Execução`, com data AAAA-MM-DD, resumo, comandos, resultados e riscos residuais ou `Nenhum`. Depois marque a entrada correspondente no índice, preservando nome, link e ordem.
+O agente principal audita cada entrega e registra o progresso antes de liberar novas tarefas.
 
-Em falha, bloqueio ou interrupção, preserve as alterações e o progresso confirmado e encerre a tarefa ou lote antes de iniciar outro. Se o registro falhar, informe o estado do índice e os arquivos a recuperar. Na retomada, audite as pendências e reaproveite registros individuais cujas evidências continuem válidas.
+1. Compare os arquivos com o estado inicial. Confira atribuição, escopo, compatibilidade entre entregas e contratos afetados. Use o resumo do subagente para localizar evidências nos arquivos e resultados. Investigue lacunas e divergências.
+2. [Revise o código e os testes](#revisar-código-e-testes) da tarefa no modo com edição e valide a entrega antes de registrá-la.
+3. **Revisão integrada, somente na última pendência.** Antes de marcá-la, compare as entregas, inclusive as de execuções anteriores, em busca de regras duplicadas, nomes inconsistentes, consultas repetidas e testes equivalentes. Aplique os mesmos critérios de correção e reaproveite as verificações válidas.
+4. Comprove todos os passos, critérios e validações antes de marcá-los no arquivo individual. Mantenha uma única seção final `## Execução` com data AAAA-MM-DD, resumo, comandos, resultados e riscos residuais ou `Nenhum`. Inclua eventuais confirmações do usuário e atualize as evidências afetadas sem apagar o histórico. Só então marque a entrada no índice, preservando nome, link e ordem.
+
+Se uma melhoria afetar uma entrega concluída, repita as validações pertinentes. Preserve o registro original e indique na seção `## Execução` da tarefa atual quais entregas foram revalidadas, com os comandos e resultados. Se uma regressão persistir, identifique a entrega e a falha, mantenha a tarefa atual pendente e não declare o conjunto concluído. Mudanças de requisitos que afetem entregas concluídas seguem o [fluxo de tarefas corretivas](revisarTarefas.md#avaliar-o-histórico).
+
+Em caso de falha, bloqueio ou interrupção, preserve as mudanças e o progresso confirmado. Encerre a tarefa ou o lote antes de iniciar outro. Se o registro falhar, informe o estado do índice e os arquivos a recuperar.
+
+## Revisar código e testes
+
+- **Código.** Percorra o fluxo real. Identifique desvios desnecessários, duplicações, abstrações sem uso concreto, nomes ambíguos e responsabilidades que dificultam a leitura. O tamanho do método, por si só, não justifica dividi-lo.
+- **Testes.** Identifique como o cenário pode ocorrer na aplicação e qual regressão o teste detecta. Evite criar testes redundantes ou de situações inalcançáveis. Só remova um teste da entrega se os caminhos de entrada, os contratos e a cobertura restante comprovarem a redundância ou a impossibilidade do cenário. Preserve casos raros plausíveis, cobertura exigida e testes anteriores à entrega.
+
+**Somente análise.** Execute apenas verificações que não gravem arquivos. Se o comando puder escrever ou houver dúvida, pule a verificação e informe a limitação. Apresente na conversa os achados com localização, evidência, impacto e recomendação. Não altere arquivos.
+
+**Com edição.** Aplique as correções solicitadas conforme os [limites de autonomia](#limites-de-autonomia). Restrinja as melhorias aos trechos da entrega em que haja benefício concreto e sejam preservados comportamento, contratos, acesso a dados e desempenho. Relate oportunidades fora do escopo apenas como recomendações. Confira o diff e valide a entrega com os comandos pertinentes do projeto e, com Git, `git diff --check`. Repita verificações insuficientes ou afetadas pelas correções. Informe o que não conseguiu comprovar.
 
 ## Encerrar
 
-Use o encerramento comum para informar tarefas concluídas, validações, arquivos alterados e riscos residuais. Confirme que todos os itens estão `[x]` quando o índice estiver completo. Restrinja a conclusão ao escopo da lista.
+Limite o [encerramento comum](criarDoc.md#encerramento) ao escopo pedido. Informe entregas revisadas, melhorias aplicadas, arquivos alterados, validações, riscos e decisões pendentes. Na implementação, confirme todos os itens `[x]` e a revisão integrada antes de declarar a conclusão.
