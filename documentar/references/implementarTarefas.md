@@ -6,7 +6,17 @@ Respeite as [regras comuns](../SKILL.md#regras-comuns) e as fontes normativas. P
 
 Consulte as confirmações explícitas do usuário na conversa, nas decisões da TechSpec e no histórico de execução. Se o escopo e o impacto forem os mesmos, mantenha a decisão sem perguntar de novo. O status `aprovado` da TechSpec indica apenas revisão documental.
 
-[Peça confirmação](esclarecerProblema.md#rodadas) antes de alterar comportamento, regras de negócio, contratos, tabelas, colunas, consultas ou transações sem autorização prévia. Faça o mesmo se houver risco concreto de piora de desempenho. Explique o impacto e aguarde a resposta para a parte afetada.
+[Peça confirmação](esclarecerProblema.md#rodadas) antes de mudar comportamento previsto, regras de negócio, contratos, permissões ou garantias de consistência sem autorização prévia. Faça o mesmo se houver risco concreto de piora relevante de desempenho. Explique o impacto e aguarde a resposta para a parte afetada.
+
+### Consultas SQL e ORM
+
+Com edição autorizada, decida como ler os dados dentro do escopo e das restrições explícitas. Distinga uma estimativa de duas consultas de um limite autorizado de duas. Só ultrapasse o limite com confirmação.
+
+- **Leituras equivalentes.** Pode eliminar N+1, reutilizar uma leitura ainda válida, limitar colunas ou usar `EXISTS` para verificar existência. Confira os consumidores, inclusive chaves de relações, campos serializados e necessidade de reler dados atualizados.
+- **Mudança de estratégia.** Para trocar subconsultas por junções, agregar no banco, processar em lotes, combinar ou adicionar leituras, compare resultados e custo com dados representativos em ambiente isolado. Conforme o risco, verifique nulos, duplicidades, ordem, paginação, escopos de acesso, concorrência e plano de execução.
+- **Correção funcional.** Pode restaurar um requisito inequívoco já autorizado, mesmo que os registros retornados mudem. Demonstre o desvio e cubra a correção com um teste de regressão. Se for preciso decidir quem deve aparecer ou quais dados expor, consulte o usuário.
+
+Essa autonomia não autoriza mudanças de esquema, índices, escrita ou exclusão de dados, isolamento entre usuários ou empresas, transações, bloqueios ou política de cache. Exija confirmação prévia para essas mudanças. Comprove e relate o resultado com inspeção e testes proporcionais ao risco. Se faltar evidência, deixe a otimização opcional como recomendação. Se a entrega depender da mudança, informe o impedimento.
 
 ## Revisão avulsa da implementação
 
@@ -72,7 +82,7 @@ Em caso de falha, bloqueio ou interrupção, preserve as mudanças e o progresso
 
 **Somente análise.** Execute apenas verificações que não gravem arquivos. Se o comando puder escrever ou houver dúvida, pule a verificação e informe a limitação. Apresente na conversa os achados com localização, evidência, impacto e recomendação. Não altere arquivos.
 
-**Com edição.** Aplique as correções solicitadas conforme os [limites de autonomia](#limites-de-autonomia). Restrinja as melhorias aos trechos da entrega em que haja benefício concreto e sejam preservados comportamento, contratos, acesso a dados e desempenho. Relate oportunidades fora do escopo apenas como recomendações. Confira o diff e valide a entrega com os comandos pertinentes do projeto e, com Git, `git diff --check`. Repita verificações insuficientes ou afetadas pelas correções. Informe o que não conseguiu comprovar.
+**Com edição.** Aplique as correções solicitadas conforme os [limites de autonomia](#limites-de-autonomia), inclusive para [consultas SQL e ORM](#consultas-sql-e-orm). Restrinja as melhorias aos trechos da entrega em que haja benefício concreto e sejam preservados comportamento previsto, contratos, segurança e desempenho. Relate oportunidades fora do escopo apenas como recomendações. Confira o diff e valide a entrega com os comandos pertinentes do projeto e, com Git, `git diff --check`. Repita verificações insuficientes ou afetadas pelas correções. Informe o que não conseguiu comprovar.
 
 ## Encerrar
 
