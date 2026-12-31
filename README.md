@@ -1,30 +1,21 @@
 # Documentar
 
-A [skill `$documentar`](documentar/SKILL.md) ajuda a planejar, implementar e revisar funcionalidades de software. O fluxo completo gera requisitos, especificação técnica e tarefas revisadas. Você também pode pedir uma etapa por vez. **A implementação só começa com um pedido explícito.**
+A [skill `$documentar`](documentar/SKILL.md) transforma uma funcionalidade em requisitos, especificação técnica e tarefas revisadas. Você pode pedir o fluxo completo ou uma etapa por vez. **A implementação só começa com um pedido explícito.**
 
 ## Instalar no projeto
 
-Use o Codex e o Node.js com `npx`. Execute os comandos de instalação e atualização no terminal, **na raiz do projeto que vai usar a skill**. Se você clonou um projeto que já contém `.agents/skills/documentar/SKILL.md` e os guias, pode ir direto para [Usar no Codex](#usar-no-codex).
-
-Instale a skill diretamente do repositório [rafaellkf/skills no GitHub](https://github.com/rafaellkf/skills).
+Você precisa do Codex e do Node.js com `npx`. Se o projeto já contém a skill completa em `.agents/skills/documentar/`, vá para [Usar no Codex](#usar-no-codex). Para instalar do [GitHub](https://github.com/rafaellkf/skills), execute **na raiz do projeto de destino**.
 
 ```sh
 npx skills add https://github.com/rafaellkf/skills --skill documentar -a codex -p --copy
-```
-
-A opção `-a codex` seleciona o Codex, `-p` instala no projeto e `--copy` copia os arquivos sem depender de um link simbólico. Confira se `documentar` aparece na lista do projeto.
-
-```sh
 npx skills list
 ```
 
-Com `--copy`, a lista pode mostrar `Agents: not linked`. Confira se `.agents/skills/documentar/` contém `SKILL.md` e a pasta `references/` com os oito guias.
+O comando instala uma cópia no projeto para o Codex. Com `--copy`, a lista pode mostrar `Agents: not linked`. Confira se `.agents/skills/documentar/` contém `SKILL.md`, `agents/openai.yaml` e os nove guias em `references/`.
 
 ### Preparar o Git
 
-Versione a pasta `.agents/skills/documentar/` completa e o `skills-lock.json`. Assim, a equipe recebe a mesma versão da skill ao clonar o projeto.
-
-Para a estrutura padrão, inclua esta regra no `.gitignore` do projeto e compartilhe a alteração com a equipe.
+Versione `.agents/skills/documentar/` e `skills-lock.json` para compartilhar a mesma versão com a equipe. Na estrutura padrão, inclua a regra abaixo no `.gitignore` do projeto.
 
 ```gitignore
 /docs/**/.local/
@@ -34,7 +25,7 @@ A skill verifica se o Git ignora os arquivos de trabalho antes de gravá-los. Se
 
 ## Atualizar a skill
 
-Em cada projeto, use `check` para consultar a versão disponível e `update` para aplicá-la. O filtro `--source` seleciona a instalação de `documentar` que veio de [rafaellkf/skills](https://github.com/rafaellkf/skills).
+Na raiz do projeto, consulte a versão disponível com `check` e aplique a atualização com `update`.
 
 ```sh
 npx skills check documentar -p --source rafaellkf/skills
@@ -45,7 +36,7 @@ Revise as mudanças com `git diff -- .agents/skills/documentar skills-lock.json`
 
 ## Usar no Codex
 
-Abra o projeto de destino no Codex. Envie os exemplos com `$documentar` no chat. Os exemplos usam uma loja que hoje cobra R$ 10 de frete em todas as compras.
+Abra o projeto no Codex e envie um pedido com `$documentar` no chat.
 
 ### Fluxo completo
 
@@ -56,17 +47,17 @@ R$ 100 ou mais. Abaixo disso, mantenha a taxa de R$ 10. Cubra os casos de
 R$ 99, R$ 100 e R$ 101 nos critérios de aceite.
 ```
 
-O [fluxo completo](documentar/references/criarDoc.md) produz o PRD e a TechSpec, revisa os dois documentos, gera as tarefas e revisa o conjunto. Se uma correção estiver definida nas fontes, a skill aplica a correção e repete as revisões afetadas.
+No [fluxo completo](documentar/references/criarDoc.md), o PRD define as regras e os exemplos de aceite. A TechSpec relaciona cada requisito à solução e aos testes. As tarefas indicam o que fazer e apontam para os critérios e verificações sem copiar os cenários.
 
-Com requisitos claros, a skill segue direto. Se faltar uma decisão pontual, pergunta e continua após a resposta. Se a funcionalidade estiver pouco definida ou houver muitas decisões em aberto, inicia uma [entrevista](documentar/references/esclarecerProblema.md) automaticamente.
+A skill revisa os documentos antes de gerar as tarefas e depois revisa o planejamento. Corrige o que as fontes já determinam e repete as revisões afetadas. Se faltar uma decisão, pergunta. Para requisitos pouco definidos, inicia uma [entrevista](documentar/references/esclarecerProblema.md).
 
 ### Uma etapa por vez
 
-Os pedidos abaixo são alternativas ao fluxo completo. Use a etapa que corresponde ao trabalho atual. Os pré-requisitos de revisão continuam valendo, inclusive ao retomar em outro chat.
+Os pré-requisitos de revisão continuam valendo ao pedir etapas isoladas ou retomar em outro chat.
 
 #### 1. Esclarecer o problema
 
-Você pode esclarecer uma dúvida de produto ou técnica sem gerar arquivos.
+Peça um esclarecimento pontual ou um debate. Ambos ficam na conversa.
 
 ```text
 $documentar Ajude-me a definir a regra de frete grátis. O limite é R$ 100,
@@ -74,14 +65,12 @@ mas ainda precisamos decidir se os cupons entram no cálculo. Por enquanto,
 quero apenas esclarecer os requisitos.
 ```
 
-Para comparar alternativas e questionar premissas, peça um debate mesmo que já tenha uma solução em mente.
-
 ```text
 $documentar Quero oferecer frete grátis a partir de R$ 100 antes dos
 descontos. Entreviste-me e debata essa regra comigo antes de criar o PRD.
 ```
 
-Na entrevista, a skill investiga o projeto e agrupa perguntas independentes em rodadas. Quando há informações suficientes, ela justifica uma recomendação que você pode aceitar com “sim”. Se só você conhece um dado, como o limite de frete acordado com a transportadora, ela pergunta diretamente. Ao final de uma entrevista ou debate, a skill aguarda sua confirmação da síntese antes de avançar.
+Em entrevistas e debates, a skill investiga o projeto, agrupa perguntas e recomenda respostas quando há evidência. Aguarda sua confirmação da síntese antes de avançar.
 
 #### 2. Criar o PRD
 
@@ -95,7 +84,7 @@ Inclua critérios para valores abaixo, iguais e acima do limite.
 
 #### 3. Criar a TechSpec
 
-A [especificação técnica](documentar/references/criarTechspec.md) relaciona os requisitos à solução e aos testes em `techspec.md`. Quando você confirma uma decisão, a skill registra o alcance da sua autorização junto a ela para retomá-la em outro chat. O status `aprovado` indica apenas que a especificação passou pela revisão documental.
+A [TechSpec](documentar/references/criarTechspec.md) registra em `techspec.md` as decisões técnicas e o alcance das suas autorizações. O status `aprovado` indica apenas aprovação documental.
 
 ```text
 $documentar Crie a TechSpec com base em docs/frete/prd.md. Localize o
@@ -104,14 +93,14 @@ cálculo atual no código e descreva como ajustar a regra e testar o limite.
 
 #### 4. Revisar os documentos
 
-A [revisão documental](documentar/references/revisarDoc.md) reúne duas avaliações independentes. Uma verifica se os documentos são compreensíveis. A outra confronta a solução com o código e os testes.
+Na [revisão documental](documentar/references/revisarDoc.md), um revisor avalia a clareza dos documentos e outro compara a solução com o código e os testes. Cada um parte das fontes em [contexto novo](https://drensin.medium.com/elephants-goldfish-and-the-new-golden-age-of-software-engineering-c33641a48874).
 
 ```text
 $documentar Revise o PRD e a TechSpec de docs/frete. Confira se ambos usam
 o subtotal após descontos e se a solução cobre o valor exato de R$ 100.
 ```
 
-Em uma revisão documental avulsa, a skill registra o parecer sem reescrever o conteúdo avaliado. Se a delegação automática estiver indisponível, execute cada pedido de revisão fornecido pela skill em um chat novo do mesmo projeto. Traga os pareceres completos ao chat de origem para consolidar o resultado.
+A revisão avulsa registra o parecer e atualiza os metadados sem reescrever o conteúdo. Em qualquer etapa com revisão independente, se faltar delegação automática, execute cada pedido fornecido em um chat novo do projeto e traga os pareceres completos ao chat de origem.
 
 #### 5. Gerar ou ajustar tarefas
 
@@ -133,15 +122,13 @@ tarefas cobrem o efeito dos cupons e os testes no limite de frete grátis.
 
 #### 7. Implementar e retomar
 
-Peça a [implementação](documentar/references/implementarTarefas.md) para executar as tarefas pendentes na ordem das dependências.
+A [implementação](documentar/references/implementarTarefas.md) segue a ordem das dependências. Para retomar, repita o pedido com o mesmo índice.
 
 ```text
 $documentar Implemente as tarefas pendentes de docs/frete/.local/tarefas/tarefas.md.
 ```
 
-O agente principal implementa por padrão. Quando o ambiente e as instruções permitem, ele pode [delegar partes do trabalho ou executar tarefas em paralelo](documentar/references/implementarTarefas.md#delegação-e-paralelismo) se o ganho compensar a coordenação. Só entram no mesmo lote tarefas independentes, com dependências concluídas e sem conflitos de escrita ou de recursos.
-
-Você pode indicar como prefere executar as tarefas.
+O agente principal implementa por padrão. Ele pode [delegar ou paralelizar](documentar/references/implementarTarefas.md#delegação-e-paralelismo) quando permitido e vantajoso. Só executa em paralelo tarefas independentes, prontas e sem conflitos.
 
 ```text
 $documentar Implemente as tarefas pendentes de docs/frete.
@@ -153,11 +140,9 @@ $documentar Implemente as tarefas pendentes de docs/frete em sequência,
 sem delegar a implementação.
 ```
 
-O agente principal revisa o código e os testes, aplica melhorias seguras no escopo da entrega e registra as verificações antes de marcar cada tarefa no índice. Na última tarefa, também compara as entregas para identificar regras duplicadas, consultas repetidas ou nomes inconsistentes.
+Cada tarefa registra suas verificações. Antes de concluir a última, um revisor independente examina [toda a implementação](documentar/references/revisarImplementacao.md), inclusive entregas anteriores. Após correções, a skill revalida o que mudou e repete a revisão em contexto novo. É necessária uma rodada sem correções, ou duas consecutivas em entregas críticas ou complexas.
 
-Se uma melhoria afetar uma entrega concluída, a skill repete as validações e registra os resultados na tarefa atual, preservando o histórico da anterior. Uma regressão sem solução impede concluir o conjunto. Se as fontes ou a definição das tarefas mudarem de forma relevante, a skill pausa o trabalho afetado até concluir as [revisões necessárias](documentar/references/criarDoc.md#quando-revisar).
-
-Se a execução for interrompida, repita o pedido com o mesmo índice. A skill confere o progresso antes de continuar. Um commit exige uma solicitação própria.
+Decisões pendentes, falhas de validação ou revisão incompleta impedem a conclusão. Mudanças relevantes nas fontes ou tarefas exigem [nova revisão](documentar/references/criarDoc.md#quando-revisar). O histórico das entregas concluídas é preservado. Um commit exige pedido próprio.
 
 #### 8. Revisar a implementação
 
@@ -167,9 +152,7 @@ Você pode pedir uma [revisão do código entregue](documentar/references/implem
 $documentar Revise as tarefas implementadas de docs/frete.
 ```
 
-**Por padrão, a revisão avulsa não altera arquivos.** Você recebe os achados na conversa, com localização, evidência, impacto e recomendações. A skill informa quais verificações deixou de executar por risco de gravar arquivos, como testes que atualizam snapshots.
-
-Para aplicar melhorias ou correções durante a revisão, inclua essa intenção no pedido.
+**A revisão avulsa é somente leitura por padrão.** Você recebe os achados, as recomendações e as verificações omitidas por risco de escrita. Para aplicar correções, peça explicitamente.
 
 ```text
 $documentar Revise a implementação de docs/frete, corrija o cálculo para
@@ -177,9 +160,26 @@ que o frete seja grátis a partir de R$ 100 após descontos, inclusive no
 limite, e cubra a correção com um teste.
 ```
 
-Com edição autorizada, a skill preserva os testes de casos raros plausíveis, repete as validações afetadas e apresenta melhorias fora do escopo apenas como recomendações. A revisão avulsa preserva os documentos e o progresso das tarefas.
+Com edição autorizada, a skill aplica a revisão geral ao escopo pedido, mesmo sem índice. Preserva os documentos e o progresso das tarefas.
 
-Tanto na implementação quanto na revisão com edição, a skill [consulta você](documentar/references/implementarTarefas.md#limites-de-autonomia) sobre mudanças de impacto ainda sem autorização. Se você aprovou duas consultas e a solução precisar de uma terceira, só a nova exige decisão.
+### Simplicidade e cenários reais
+
+A skill [prioriza o fluxo existente](documentar/SKILL.md#simplicidade-e-cenários-reais) e preserva casos raros plausíveis. Se a consulta de itens sempre devolve uma lista ou lança uma exceção, simular `null` não justifica uma nova proteção no cálculo.
+
+### Eficácia dos testes
+
+A skill procura [erros que a suíte deixaria passar](documentar/SKILL.md#eficácia-dos-testes). Por exemplo, se o cliente só deve ser avisado ao conquistar frete grátis, compare dois carrinhos que chegam a R$ 100, um vindo de R$ 99 e outro de R$ 101. Apenas o primeiro deve gerar o aviso.
+
+### Autonomia em SQL e ORM
+
+Na implementação e na revisão com edição, o agente pode [otimizar leituras](documentar/references/implementarTarefas.md#consultas-sql-e-orm) e corrigir desvios de requisitos explícitos já autorizados. Por exemplo, pode eliminar uma consulta por pedido ou corrigir um filtro que exclui o subtotal exato de R$ 100. Ele verifica o resultado e relata as evidências.
+
+```text
+$documentar Revise e corrija a listagem de pedidos com frete grátis.
+Elimine consultas repetidas e preserve os filtros de acesso e a paginação.
+```
+
+Se a TechSpec estimar duas consultas, o agente pode usar uma terceira após comprovar a necessidade e avaliar o custo. Se você fixou um limite de duas, ele precisa consultar você antes de ultrapassá-lo. Mudanças de regras, permissões, esquema, índices, escrita ou transações também exigem autorização prévia. Uma otimização opcional sem evidência suficiente fica como recomendação.
 
 ## Arquivos gerados
 

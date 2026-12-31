@@ -35,6 +35,7 @@ Registre impedimentos demonstráveis, com localização, evidência e consequên
 
 - Requisito ou critério sem entrega correspondente ou verificação objetiva, mesmo com ID citado.
 - Comportamento, contrato ou decisão sem respaldo nas fontes, ou tarefas de outra origem no índice.
+- Tarefa que exige [tratamento ou teste de falha](../SKILL.md#simplicidade-e-cenários-reais) para um estado comprovadamente inalcançável no ponto avaliado.
 - Índice, arquivo ou dependência que impeça a execução.
 - Entrega ou verificação que exija decisão ainda aberta.
 

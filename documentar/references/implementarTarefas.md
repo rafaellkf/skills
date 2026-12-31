@@ -6,7 +6,17 @@ Respeite as [regras comuns](../SKILL.md#regras-comuns) e as fontes normativas. P
 
 Consulte as confirmações explícitas do usuário na conversa, nas decisões da TechSpec e no histórico de execução. Se o escopo e o impacto forem os mesmos, mantenha a decisão sem perguntar de novo. O status `aprovado` da TechSpec indica apenas revisão documental.
 
-[Peça confirmação](esclarecerProblema.md#rodadas) antes de alterar comportamento, regras de negócio, contratos, tabelas, colunas, consultas ou transações sem autorização prévia. Faça o mesmo se houver risco concreto de piora de desempenho. Explique o impacto e aguarde a resposta para a parte afetada.
+[Peça confirmação](esclarecerProblema.md#rodadas) antes de mudar comportamento previsto, regras de negócio, contratos, permissões ou garantias de consistência sem autorização prévia. Faça o mesmo se houver risco concreto de piora relevante de desempenho. Explique o impacto e aguarde a resposta para a parte afetada.
+
+### Consultas SQL e ORM
+
+Com edição autorizada, decida como ler os dados dentro do escopo e das restrições explícitas. Distinga uma estimativa de duas consultas de um limite autorizado de duas. Só ultrapasse o limite com confirmação.
+
+- **Leituras equivalentes.** Pode eliminar N+1, reutilizar uma leitura ainda válida, limitar colunas ou usar `EXISTS` para verificar existência. Confira os consumidores, inclusive chaves de relações, campos serializados e necessidade de reler dados atualizados.
+- **Mudança de estratégia.** Para trocar subconsultas por junções, agregar no banco, processar em lotes, combinar ou adicionar leituras, compare resultados e custo com dados representativos em ambiente isolado. Conforme o risco, verifique nulos, duplicidades, ordem, paginação, escopos de acesso, concorrência e plano de execução.
+- **Correção funcional.** Pode restaurar um requisito inequívoco já autorizado, mesmo que os registros retornados mudem. Demonstre o desvio e cubra a correção com um teste de regressão. Se for preciso decidir quem deve aparecer ou quais dados expor, consulte o usuário.
+
+Essa autonomia não autoriza mudanças de esquema, índices, escrita ou exclusão de dados, isolamento entre usuários ou empresas, transações, bloqueios ou política de cache. Exija confirmação prévia para essas mudanças. Comprove e relate o resultado com inspeção e testes proporcionais ao risco. Se faltar evidência, deixe a otimização opcional como recomendação. Se a entrega depender da mudança, informe o impedimento.
 
 ## Revisão avulsa da implementação
 
@@ -14,7 +24,7 @@ Consulte as confirmações explícitas do usuário na conversa, nas decisões da
 
 Delimite as entregas pelo código, pelas referências e pelo índice, se disponível, mesmo com todas as tarefas concluídas. Confira o estado inicial e preserve documentos, pareceres e progresso. Não execute pendências.
 
-[Revise o código e os testes](#revisar-código-e-testes) no modo escolhido. Se houver várias entregas, compare-as como na [revisão integrada](#auditar-e-registrar) e respeite o mesmo modo. [Encerre](#encerrar) após a revisão.
+Em análise, faça uma avaliação em leitura com os [critérios da revisão geral](revisarImplementacao.md#papel-do-revisor) e retorne os achados, sem iniciar o ciclo de correções. Com edição, coordene o [ciclo de revisão geral](revisarImplementacao.md) no escopo solicitado, mesmo sem índice. [Encerre](#encerrar) na conversa.
 
 ## Preparar a implementação
 
@@ -45,7 +55,7 @@ Execute em série se houver sobreposição de escrita, decisões interdependente
 
 ### Implementação
 
-**Antes de editar**, leia integralmente a tarefa, suas dependências e referências. Separe alterações preexistentes. Siga a arquitetura, a geração de código e as verificações do projeto. Valide integrações com doubles, fakes ou ambiente isolado.
+**Antes de editar**, leia integralmente a tarefa, suas dependências e referências. Separe alterações preexistentes. Aplique os critérios de [simplicidade e cenários reais](../SKILL.md#simplicidade-e-cenários-reais) antes de escrever código ou testes. Siga a arquitetura, a geração de código e as verificações do projeto. Valide integrações com doubles, fakes ou ambiente isolado.
 
 **Ao delegar**, use um contexto novo por tarefa, sem histórico da conversa. Defina escopo, resultado esperado e arquivos editáveis com seu estado inicial. Informe decisões, instruções do projeto, skills aplicáveis e caminhos do índice, da tarefa, das dependências e das fontes.
 
@@ -57,7 +67,7 @@ O agente principal audita cada entrega e registra o progresso antes de liberar n
 
 1. Compare os arquivos com o estado inicial. Confira atribuição, escopo, compatibilidade entre entregas e contratos afetados. Use o resumo do subagente para localizar evidências nos arquivos e resultados. Investigue lacunas e divergências.
 2. [Revise o código e os testes](#revisar-código-e-testes) da tarefa no modo com edição e valide a entrega antes de registrá-la.
-3. **Revisão integrada, somente na última pendência.** Antes de marcá-la, compare as entregas, inclusive as de execuções anteriores, em busca de regras duplicadas, nomes inconsistentes, consultas repetidas e testes equivalentes. Aplique os mesmos critérios de correção e reaproveite as verificações válidas.
+3. **Última pendência.** Aguarde as demais entregas e conclua o [ciclo de revisão geral](revisarImplementacao.md) antes de marcar a última tarefa, inclusive em manutenção simples ou retomada. Mantenha-a pendente se o ciclo ficar incompleto. Registre em `## Execução` as rodadas, decisões, correções e validações, sem criar pareceres em disco.
 4. Comprove todos os passos, critérios e validações antes de marcá-los no arquivo individual. Mantenha uma única seção final `## Execução` com data AAAA-MM-DD, resumo, comandos, resultados e riscos residuais ou `Nenhum`. Inclua eventuais confirmações do usuário e atualize as evidências afetadas sem apagar o histórico. Só então marque a entrada no índice, preservando nome, link e ordem.
 
 Se uma melhoria afetar uma entrega concluída, repita as validações pertinentes. Preserve o registro original e indique na seção `## Execução` da tarefa atual quais entregas foram revalidadas, com os comandos e resultados. Se uma regressão persistir, identifique a entrega e a falha, mantenha a tarefa atual pendente e não declare o conjunto concluído. Mudanças de requisitos que afetem entregas concluídas seguem o [fluxo de tarefas corretivas](revisarTarefas.md#avaliar-o-histórico).
@@ -67,12 +77,13 @@ Em caso de falha, bloqueio ou interrupção, preserve as mudanças e o progresso
 ## Revisar código e testes
 
 - **Código.** Percorra o fluxo real. Identifique desvios desnecessários, duplicações, abstrações sem uso concreto, nomes ambíguos e responsabilidades que dificultam a leitura. O tamanho do método, por si só, não justifica dividi-lo.
-- **Testes.** Identifique como o cenário pode ocorrer na aplicação e qual regressão o teste detecta. Evite criar testes redundantes ou de situações inalcançáveis. Só remova um teste da entrega se os caminhos de entrada, os contratos e a cobertura restante comprovarem a redundância ou a impossibilidade do cenário. Preserve casos raros plausíveis, cobertura exigida e testes anteriores à entrega.
+- **Testes.** Confira [o gatilho da falha e o contrato simulado](../SKILL.md#simplicidade-e-cenários-reais). Antes de acrescentar uma proteção, verifique se o fluxo já trata a falha ou deve apenas propagá-la. Só remova um teste da entrega se os caminhos de entrada, os contratos e a cobertura restante comprovarem a redundância ou a impossibilidade do cenário. Preserve casos raros plausíveis, cobertura exigida e testes anteriores à entrega.
+- **Eficácia.** [Confronte os dados e as verificações com regressões plausíveis](../SKILL.md#eficácia-dos-testes). Se uma passar despercebida, explique por que a suíte a aceitaria e qual resultado distinguiria a falha. Com edição autorizada no escopo, aplique o menor ajuste suficiente e execute os testes afetados.
 
 **Somente análise.** Execute apenas verificações que não gravem arquivos. Se o comando puder escrever ou houver dúvida, pule a verificação e informe a limitação. Apresente na conversa os achados com localização, evidência, impacto e recomendação. Não altere arquivos.
 
-**Com edição.** Aplique as correções solicitadas conforme os [limites de autonomia](#limites-de-autonomia). Restrinja as melhorias aos trechos da entrega em que haja benefício concreto e sejam preservados comportamento, contratos, acesso a dados e desempenho. Relate oportunidades fora do escopo apenas como recomendações. Confira o diff e valide a entrega com os comandos pertinentes do projeto e, com Git, `git diff --check`. Repita verificações insuficientes ou afetadas pelas correções. Informe o que não conseguiu comprovar.
+**Com edição.** Aplique as correções solicitadas conforme os [limites de autonomia](#limites-de-autonomia), inclusive para [consultas SQL e ORM](#consultas-sql-e-orm). Restrinja as melhorias aos trechos da entrega em que haja benefício concreto e sejam preservados comportamento previsto, contratos, segurança e desempenho. Relate oportunidades fora do escopo apenas como recomendações. Confira o diff e valide a entrega com os comandos pertinentes do projeto e, com Git, `git diff --check`. Repita verificações insuficientes ou afetadas pelas correções. Informe o que não conseguiu comprovar.
 
 ## Encerrar
 
-Limite o [encerramento comum](criarDoc.md#encerramento) ao escopo pedido. Informe entregas revisadas, melhorias aplicadas, arquivos alterados, validações, riscos e decisões pendentes. Na implementação, confirme todos os itens `[x]` e a revisão integrada antes de declarar a conclusão.
+Limite o [encerramento comum](criarDoc.md#encerramento) ao escopo pedido. Informe entregas revisadas, melhorias aplicadas, arquivos alterados, validações, riscos e decisões pendentes. Com edição, informe o resultado das rodadas de revisão geral. Na implementação, confirme todos os itens `[x]` e a conclusão do ciclo antes de declarar a entrega concluída.

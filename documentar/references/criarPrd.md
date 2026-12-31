@@ -25,13 +25,14 @@ Em edições comuns, mantenha a estrutura atual. Em criação ou [migração sol
 Status: <rascunho | em validação | aprovado | em implementação | implementado | obsoleto>
 Última atualização: <DD/MM/AAAA>
 
+<!-- Condicional: use quando uma visão geral facilitar a leitura de vários fluxos. -->
 ## Resumo
 
 <Explique brevemente a funcionalidade, quem será beneficiado e o valor esperado.>
 
 ## Contexto e objetivo
 
-<Descreva o estado atual, o problema e o resultado que deve ser alcançado, sem antecipar a solução técnica.>
+<Explique o problema atual, quem é afetado e o resultado esperado.>
 
 <!-- Condicional: use quando termos do domínio puderem ser ambíguos. -->
 ## Terminologia
@@ -47,13 +48,8 @@ Status: <rascunho | em validação | aprovado | em implementação | implementad
 
 ## Escopo
 
-### Incluído
-
-- <Capacidade incluída>.
-
-### Fora de escopo
-
-- <Capacidade explicitamente excluída>.
+- **Incluído** — <limites da entrega>.
+- **Fora de escopo** — <exclusões explícitas ou nenhuma definida>.
 
 ## Requisitos
 
@@ -92,6 +88,7 @@ Status: <rascunho | em validação | aprovado | em implementação | implementad
 
 ## Critérios de aceite
 
+<!-- Declare as condições comuns uma vez. Em cada linha, destaque a entrada e o resultado que distinguem o cenário. -->
 | ID | Requisitos relacionados | Critério |
 | --- | --- | --- |
 | CA01 | RF01 | <Resultado observável que comprova o requisito>. |

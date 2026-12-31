@@ -32,7 +32,7 @@ Com índice existente, preserve as concluídas e remova somente pendências comp
 ## Decompor e gravar
 
 1. Mapeie todos os RF, RN, RNF, CA e as decisões e restrições aplicáveis a entregas e verificações, inclusive as já comprovadas sem tarefa local. Referencie os IDs e as seções das fontes, inclusive dos complementos afetados. Na manutenção simples, vincule as tarefas ao comportamento ou à hipótese, sem inventar IDs.
-2. Agrupe mudanças em entregas coesas e use apenas dependências diretas e necessárias. Indique como verificar cada entrega de forma objetiva. Reaproveite testes existentes que cubram o comportamento e preveja novos testes quando a mudança exigir cobertura adicional. Confirme os comandos no projeto. Use dados sintéticos e isole integrações e serviços com doubles, fakes, ambiente isolado ou verificação controlada.
+2. Agrupe mudanças em entregas coesas e use apenas dependências diretas e necessárias. Indique como verificar cada entrega de forma objetiva. Reaproveite a cobertura existente. Antes de incluir uma nova camada, proteção ou teste de falha, vincule a tarefa à [necessidade atual ou ao cenário alcançável](../SKILL.md#simplicidade-e-cenários-reais) que a justifica. Confirme os comandos no projeto. Use dados sintéticos e isole integrações e serviços com doubles, fakes, ambiente isolado ou verificação controlada.
 3. Prepare a proposta com o modelo e valide cobertura e [integridade](#integridade-do-conjunto) antes de gravar. Na geração inicial, numere a partir de `01` e deixe os itens pendentes. Use nomes minúsculos sem acentos, separados por hífen.
 4. Registre o estado anterior dos arquivos afetados. Grave tarefas e, por último, o índice; remova somente arquivos de pendências obsoletas do índice anterior. Releia e confira a integridade.
 5. Em falha de gravação ou conferência, recupere somente as alterações desta execução quando for seguro, preservando mudanças concorrentes. Informe o estado confirmado e a recuperação necessária. Um conjunto inconsistente impede a revisão e a implementação.
@@ -41,7 +41,7 @@ A geração escreve somente o conjunto local. Encaminhe alterações de fontes n
 
 ## Modelo canônico
 
-Use `.local/tarefas/`, dentro da pasta identificada na entrada, para o índice e um Markdown por tarefa. Restrinja o conjunto à decomposição técnica e à verificação de cada entrega. Remova placeholders e instruções. Dê a cada tarefa um título com verbo no infinitivo e uma entrega identificável.
+Use `.local/tarefas/` para o índice e um Markdown por tarefa. Dê a cada tarefa um título com verbo no infinitivo e uma entrega identificável. Remova placeholders e instruções.
 
 ### Índice tarefas.md
 
@@ -54,6 +54,8 @@ Use `.local/tarefas/`, dentro da pasta identificada na entrada, para o índice e
 
 ### Arquivo individual de tarefa
 
+No fluxo completo, use os IDs e links para evitar transcrever regras e tabelas de teste. Agrupe critérios com a mesma verificação e explicite o resultado observável. Na manutenção simples, inclua o contexto necessário para executar a tarefa sem PRD ou TechSpec.
+
 ~~~markdown
 # 01 - <Verbo no infinitivo e entrega>
 
@@ -63,7 +65,7 @@ Use `.local/tarefas/`, dentro da pasta identificada na entrada, para o índice e
 
 ## Contexto
 
-<Motivo da tarefa e informação mínima necessária para executá-la sem redefinir as fontes.>
+<Restrição ou fato do projeto que orienta a execução.>
 
 ## Dependências
 
@@ -81,11 +83,11 @@ Nenhuma.
 
 ## Critérios de aceite
 
-- [ ] <Resultado verificável que comprova a entrega>.
+- [ ] <Resultado observável e IDs dos critérios aplicáveis, se houver>.
 
 ## Validação
 
-- [ ] <Teste unitário, de integração, de fluxo ou outra verificação aplicável>.
+- [ ] <Verificação específica da entrega ou referência precisa aos cenários da TechSpec>.
 - [ ] Executar <comando direcionado e confirmado>.
 ~~~
 
