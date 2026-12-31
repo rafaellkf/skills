@@ -41,7 +41,7 @@ A geração escreve somente o conjunto local. Encaminhe alterações de fontes n
 
 ## Modelo canônico
 
-Use `.local/tarefas/`, dentro da pasta identificada na entrada, para o índice e um Markdown por tarefa. Restrinja o conjunto à decomposição técnica e à verificação de cada entrega. Remova placeholders e instruções. Dê a cada tarefa um título com verbo no infinitivo e uma entrega identificável.
+Use `.local/tarefas/` para o índice e um Markdown por tarefa. Dê a cada tarefa um título com verbo no infinitivo e uma entrega identificável. Remova placeholders e instruções.
 
 ### Índice tarefas.md
 
@@ -54,6 +54,8 @@ Use `.local/tarefas/`, dentro da pasta identificada na entrada, para o índice e
 
 ### Arquivo individual de tarefa
 
+No fluxo completo, use os IDs e links para evitar transcrever regras e tabelas de teste. Agrupe critérios com a mesma verificação e explicite o resultado observável. Na manutenção simples, inclua o contexto necessário para executar a tarefa sem PRD ou TechSpec.
+
 ~~~markdown
 # 01 - <Verbo no infinitivo e entrega>
 
@@ -63,7 +65,7 @@ Use `.local/tarefas/`, dentro da pasta identificada na entrada, para o índice e
 
 ## Contexto
 
-<Motivo da tarefa e informação mínima necessária para executá-la sem redefinir as fontes.>
+<Restrição ou fato do projeto que orienta a execução.>
 
 ## Dependências
 
@@ -81,11 +83,11 @@ Nenhuma.
 
 ## Critérios de aceite
 
-- [ ] <Resultado verificável que comprova a entrega>.
+- [ ] <Resultado observável e IDs dos critérios aplicáveis, se houver>.
 
 ## Validação
 
-- [ ] <Teste unitário, de integração, de fluxo ou outra verificação aplicável>.
+- [ ] <Verificação específica da entrega ou referência precisa aos cenários da TechSpec>.
 - [ ] Executar <comando direcionado e confirmado>.
 ~~~
 

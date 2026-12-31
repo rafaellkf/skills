@@ -45,7 +45,7 @@ Estas condições se aplicam ao fluxo completo. Na manutenção simples, siga as
 
 ## Pareceres e alterações
 
-Registre as revisões concluídas em `.local/revisoes/revisao-documental.md` e `.local/revisoes/revisao-tarefas.md`, na pasta da funcionalidade. Use o formato de encerramento abaixo, acrescentando data e fontes avaliadas. Cada achado informa localização, evidência e consequência; sem achados, registre `Nenhum`.
+Registre as revisões concluídas em `.local/revisoes/revisao-documental.md` e `.local/revisoes/revisao-tarefas.md`, na pasta da funcionalidade. Use o encerramento abaixo com data e fontes avaliadas. Resuma a cobertura sem recapitular cada cenário. Para cada achado, indique localização, evidência e consequência.
 
 Os pareceres documentam a avaliação realizada. Preserve arquivos antigos até uma nova revisão concluída substituir o parecer correspondente. Dispense marcadores de desatualização: o avanço depende das condições de revisão acima e da conferência do resultado atual, inclusive sua gravação.
 

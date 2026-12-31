@@ -12,7 +12,7 @@ Quando uma alteração material confirmada no PRD exigir atualizar a TechSpec ex
 2. Inspecione código, testes, dependências e configuração. Diferencie o que existe do que será criado. Confirme os nomes e caminhos citados. Consulte a documentação oficial ao adotar, alterar ou esclarecer o uso de APIs, componentes, dependências ou configurações. Cite as fontes que sustentam decisões relevantes e use somente inspeções não destrutivas.
 3. Aplique os critérios de [simplicidade e cenários reais](../SKILL.md#simplicidade-e-cenários-reais). Identifique o que pode ser reutilizado e justifique a complexidade adicional na decisão correspondente. Descreva responsabilidades, contratos, fluxos, falhas, recuperação e evidências conforme o risco. Registre DT apenas para escolhas relevantes, arriscadas ou difíceis de reverter. Dê às dependências necessárias um responsável e uma forma de verificação.
 4. Siga o [roteiro de esclarecimento](esclarecerProblema.md). Registre as confirmações explícitas do usuário junto às decisões técnicas correspondentes, sem estendê-las a mudanças de escopo ou impacto.
-5. Cubra todos os RF, RN, RNF e CA na rastreabilidade. Agrupe os que compartilham solução e evidência, sem copiar os critérios do PRD. Na estratégia de testes, descreva o ambiente e os cenários técnicos dos caminhos críticos e riscos afetados. Para integrações, use fakes, doubles ou ambiente isolado. Preserve credenciais, dados pessoais e recursos de produção.
+5. Relacione todos os RF, RN, RNF e CA à solução e às evidências. Agrupe IDs com a mesma solução e verificação. Use os exemplos do PRD por referência e detalhe os riscos técnicos conforme a [eficácia dos testes](../SKILL.md#eficácia-dos-testes). Isole integrações com fakes, doubles ou ambiente de teste. Preserve credenciais, dados pessoais e recursos de produção.
 
 ## Modelo e saída
 
@@ -29,19 +29,14 @@ Status: <rascunho | em validação | aprovado | em implementação | implementad
 Base: [PRD — <Nome da funcionalidade>](prd.md)
 Última atualização: <DD/MM/AAAA>
 
+<!-- Condicional: use quando houver várias decisões ou subsistemas a contextualizar. -->
 ## Resumo técnico
 
 <Resuma a abordagem, os subsistemas afetados e as decisões centrais sem repetir o PRD.>
 
 ## Estado atual e solução proposta
 
-### Estado atual
-
-<Descreva o comportamento existente, o que será reutilizado e a lacuna confirmada no repositório.>
-
-### Solução proposta
-
-<Explique a divisão de responsabilidades entre os componentes e as fronteiras de dados, estado e integração.>
+<Distinga o que existe da mudança proposta. Indique os componentes afetados, o que será reutilizado e as responsabilidades de cada parte.>
 
 <!-- Condicional: use somente para decisões significativas. -->
 ## Decisões técnicas
@@ -55,6 +50,7 @@ Base: [PRD — <Nome da funcionalidade>](prd.md)
 - **Consequências:** <benefícios, custos e condição de revisão>.
 - **Alternativas consideradas:** <opcional; alternativas reais e motivo da rejeição>.
 
+<!-- Condicional: use se a divisão de responsabilidades ou o impacto exigir detalhamento adicional. -->
 ## Componentes e impacto
 
 | Componente ou área | Situação | Responsabilidade e impacto |
@@ -124,23 +120,11 @@ Base: [PRD — <Nome da funcionalidade>](prd.md)
 
 ## Testes e rastreabilidade
 
-### Estratégia
+<Indique o ambiente, as simulações necessárias e os comandos confirmados no projeto.>
 
-<Inclua apenas as verificações que cobrem os comportamentos e riscos afetados.>
-
-| Tipo de verificação | Cenários e contratos | Ambiente e resultado esperado |
-| --- | --- | --- |
-| <Unitária, de fluxo, de integração ou outra aplicável> | <comportamentos, contratos e falhas> | <dados, simulações e evidência observável> |
-
-### Comandos de verificação
-
-<Indique as verificações aplicáveis ao escopo da mudança, com comandos confirmados no projeto.>
-
-### Rastreabilidade
-
-| Requisitos do PRD | Critérios de aceite | Solução e responsáveis | Evidência mínima |
+| Requisitos do PRD | Critérios de aceite | Solução e responsáveis | Verificação e resultado esperado |
 | --- | --- | --- | --- |
-| RF01, RN01 | CA01 | <decisão, componente, fluxo ou contrato> | <referência ao teste ou à verificação> |
+| RF01, RN01 | CA01 | <decisão, componente, fluxo ou contrato> | <tipo de teste, cenário técnico e evidência observável> |
 
 <!-- Condicional: use quando houver condição externa ou interna para implementar ou ativar. -->
 ## Dependências
